@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1220" />
   <title>مغامرة المراوغة - المراحل الكاملة</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -17,7 +20,6 @@
       color: #f8fafc;
     }
 
-    /* شاشة البداية: الأطوار فوق والمراحل جواها */
     .start-screen {
       position: fixed;
       inset: 0;
@@ -35,35 +37,45 @@
 
     .start-card {
       width: 100%;
-      max-width: 470px;
+      max-width: 480px;
       background: #131d33;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 22px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      max-height: 94vh;
+      overflow-y: auto;
     }
 
     .section-box {
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
     }
     .section-box:last-child { margin-bottom: 0; }
 
     .section-title {
-      margin: 0 0 12px;
-      font-size: 19px;
+      margin: 0 0 10px;
+      font-size: 18px;
       font-weight: 900;
       text-align: center;
       color: #f8fafc;
     }
 
+    .save-status {
+      text-align: center;
+      font-size: 12px;
+      color: #93c5fd;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
     .mode-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .mode-rect {
@@ -74,7 +86,7 @@
       background: #1e293b;
       border: 2px solid rgba(255, 255, 255, 0.16);
       border-radius: 13px;
-      padding: 12px 16px;
+      padding: 11px 15px;
       cursor: pointer;
       transition: transform 0.1s ease;
     }
@@ -87,21 +99,21 @@
       background: #273549;
     }
 
-    .mode-label-easy { color: #22c55e; font-size: 17px; font-weight: 900; }
-    .mode-label-medium { color: #f97316; font-size: 17px; font-weight: 900; }
-    .mode-label-hard { color: #ef4444; font-size: 17px; font-weight: 900; }
-    .knife-sticker { font-size: 22px; line-height: 1; }
+    .mode-label-easy { color: #22c55e; font-size: 16px; font-weight: 900; }
+    .mode-label-medium { color: #f97316; font-size: 16px; font-weight: 900; }
+    .mode-label-hard { color: #ef4444; font-size: 16px; font-weight: 900; }
+    .knife-sticker { font-size: 20px; line-height: 1; }
 
     .stages-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .stage-btn {
       border: 1px solid rgba(125, 211, 252, 0.45);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 11px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 800;
@@ -120,7 +132,37 @@
       border-color: #7dd3fc;
     }
 
-    /* طبقة الاحمرار المتدرج والتحول للأسود عند نفاد القلوب */
+    .perks-row {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #1e293b;
+      color: #f8fafc;
+    }
+    .toggle-btn.on {
+      background: rgba(22, 163, 74, 0.25);
+      border-color: #4ade80;
+      color: #bbf7d0;
+    }
+    .toggle-btn.locked {
+      opacity: 0.6;
+      border-style: dashed;
+    }
+
     .damage-overlay {
       position: fixed;
       inset: 0;
@@ -151,7 +193,6 @@
       transition: background 0.9s ease-in;
     }
 
-    /* المرحلة الأولى */
     .scene {
       display: none;
       position: relative;
@@ -253,7 +294,6 @@
       padding: 0 4px;
     }
 
-    /* مشهد الجري بين المراحل */
     .chase-scene {
       display: none;
       position: fixed;
@@ -302,7 +342,6 @@
       align-items: center;
     }
 
-    /* المراحل 2D (الثانية، الرابعة، والجزء الأول من الخامسة) */
     .road-stage-screen {
       display: none;
       position: fixed;
@@ -372,7 +411,6 @@
     }
     .duck-btn:active { transform: scale(0.95); }
 
-    /* دوائر المفاتيح */
     .s4-keys-layer {
       position: absolute;
       inset: 0;
@@ -400,7 +438,6 @@
     }
     .s4-key-circle:active { transform: translate(-50%, -50%) scale(0.9); }
 
-    /* المرحلة الثالثة: داخل الكوخ */
     .stage3-screen {
       display: none;
       position: fixed;
@@ -477,7 +514,6 @@
       background: rgba(20, 83, 45, 0.92);
     }
 
-    /* المرحلة الخامسة - الجزء الثاني: غرفة باب الخروج بالحواف الخضراء */
     .stage5-door-screen {
       display: none;
       position: fixed;
@@ -515,7 +551,6 @@
     }
     .door-tap-btn:active { transform: translateX(-50%) scale(0.94); }
 
-    /* فيديو الخاتمة */
     .ending-video-screen {
       display: none;
       position: fixed;
@@ -604,9 +639,10 @@
   </style>
 </head>
 <body>
-  <!-- خانة البداية: الأطوار فوق والمراحل جواها -->
   <div class="start-screen" id="startScreen">
     <div class="start-card">
+      <div class="save-status" id="saveStatusText">أعلى مرحلة محفوظة: المرحلة 1</div>
+
       <div class="section-box">
         <h2 class="section-title">الأطوار</h2>
         <div class="mode-list">
@@ -635,13 +671,25 @@
           <button type="button" class="stage-btn open-stage" onclick="launchStage(5)">المرحلة الخامسة (البيت)</button>
         </div>
       </div>
+
+      <div class="section-box">
+        <h2 class="section-title">الخصائص والقدرات</h2>
+        <div class="perks-row">
+          <button type="button" class="toggle-btn" id="infiniteHeartsBtn" onclick="toggleInfiniteHearts()">
+            <span>❤️ قلوب لا نهائية</span>
+            <span id="infiniteHeartsState">مطفأة</span>
+          </button>
+          <button type="button" class="toggle-btn locked" id="endAbilityBtn" onclick="toggleEndAbility()">
+            <span>⚡ قدرة بطل الماب (سرعة + مرونة)</span>
+            <span id="endAbilityState">مقفلة (اختم الماب)</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- طبقة الاحمرار والتحول للأسود عند نفاد القلوب -->
   <div class="damage-overlay" id="damageOverlay"></div>
 
-  <!-- المرحلة الأولى -->
   <div class="scene" id="stage1">
     <button type="button" class="top-bar-btn" onclick="backToStart()">القائمة الرئيسية</button>
     <div class="hud">
@@ -651,7 +699,6 @@
     <div class="dodge-layer" id="dodgeLayer"></div>
   </div>
 
-  <!-- مشهد الركض بين المراحل -->
   <div class="chase-scene" id="chaseScene">
     <div class="end-banner">
       <h2 id="chaseTitle" style="margin:0; font-size:19px; color:#4ade80;">انتهت المرحلة الأولى!</h2>
@@ -660,7 +707,6 @@
     <div class="running-sticker">🏃‍♂️</div>
   </div>
 
-  <!-- المرحلة الثانية: شارع 2D ليلي -->
   <div class="road-stage-screen" id="stage2Screen">
     <button type="button" class="top-bar-btn" onclick="backToStart()">القائمة الرئيسية</button>
     <div class="hud">
@@ -672,7 +718,6 @@
     <div class="rotate-tip" id="s2RotateTip">يفضل تدوير الشاشة بالعرض للمرحلة الثانية</div>
   </div>
 
-  <!-- المرحلة الثالثة: داخل الكوخ -->
   <div class="stage3-screen" id="stage3Screen">
     <div class="cabin-floor"></div>
     <button type="button" class="top-bar-btn" onclick="backToStart()">القائمة الرئيسية</button>
@@ -684,7 +729,6 @@
     <div class="cabin-room" id="cabinRoom"></div>
   </div>
 
-  <!-- المرحلة الرابعة: شارع 2D + مفاتيح دائرية + دخول بيت -->
   <div class="road-stage-screen" id="stage4Screen">
     <button type="button" class="top-bar-btn" onclick="backToStart()">القائمة الرئيسية</button>
     <div class="hud">
@@ -697,7 +741,6 @@
     <div class="rotate-tip" id="s4RotateTip">يفضل تدوير الشاشة بالعرض للمرحلة الرابعة</div>
   </div>
 
-  <!-- المرحلة الخامسة (الجزء الأول): داخل البيت تفادي الأغراض + 20 زر مراوغة -->
   <div class="road-stage-screen" id="stage5HouseScreen">
     <button type="button" class="top-bar-btn" onclick="backToStart()">القائمة الرئيسية</button>
     <div class="hud">
@@ -710,21 +753,19 @@
     <button type="button" class="duck-btn" id="s5DuckBtn">دنك ⬇️</button>
   </div>
 
-  <!-- المرحلة الخامسة (الجزء الثاني): غرفة باب الخروج + ضغطات + مفاتيح + حواف خضراء -->
   <div class="stage5-door-screen" id="stage5DoorScreen">
     <button type="button" class="top-bar-btn" onclick="backToStart()">القائمة الرئيسية</button>
     <div class="hud">
       <div class="hud-hearts">القلوب: <span id="s5DoorHearts">❤️❤️❤️❤️❤️</span></div>
-      <div class="hud-hits">الضغطات: <span id="s5Taps">0</span> / <span id="s5TapGoal">50</span></div>
-      <div class="hud-hits">المفاتيح: <span id="s5DoorKeys">0</span> / <span id="s5DoorKeyGoal">3</span></div>
-      <div style="color:#4ade80;">الوقت: <span id="s5TimeLeft">50</span> ث</div>
+      <div class="hud-hits">الضغطات: <span id="s5Taps">0</span> / <span id="s5TapGoal">100</span></div>
+      <div class="hud-hits">المفاتيح: <span id="s5DoorKeys">0</span> / <span id="s5DoorKeyGoal">10</span></div>
+      <div style="color:#4ade80;">الوقت: <span id="s5TimeLeft">40</span> ث</div>
     </div>
     <canvas id="s5DoorCanvas"></canvas>
     <div class="s4-keys-layer" id="s5DoorKeysLayer"></div>
     <button type="button" class="door-tap-btn" id="s5DoorTapBtn">اضغط للهروب! 🚪</button>
   </div>
 
-  <!-- شاشة فيديو الخاتمة -->
   <div class="ending-video-screen" id="endingVideoScreen">
     <video id="endingVideo" src="ending.mp4" controls playsinline></video>
     <div class="ending-controls">
@@ -745,7 +786,7 @@
   <audio id="runSound" src="run.mp3" loop preload="auto"></audio>
 
   <script>
-    const SAVE_KEY = "dodge_adventure_save_v1";
+    const SAVE_KEY = "dodge_adventure_save_v2";
 
     const MODE_CONFIG = {
       easy: {
@@ -768,10 +809,10 @@
         s5ThrowSpeed: 290,
         s5ThrowIntervalMs: 1650,
         s5DodgeLifeMs: 3200,
-        s5TapGoal: 50,
-        s5TimeSec: 50,
-        s5KeyGoal: 3,
-        s5KeyLifeMs: 4000
+        s5TapGoal: 100,
+        s5TimeSec: 40,
+        s5KeyGoal: 10,
+        s5KeyLifeMs: 3200
       },
       medium: {
         targetHits: 300,
@@ -793,10 +834,10 @@
         s5ThrowSpeed: 410,
         s5ThrowIntervalMs: 1300,
         s5DodgeLifeMs: 2400,
-        s5TapGoal: 80,
-        s5TimeSec: 40,
-        s5KeyGoal: 5,
-        s5KeyLifeMs: 3000
+        s5TapGoal: 150,
+        s5TimeSec: 35,
+        s5KeyGoal: 15,
+        s5KeyLifeMs: 2400
       },
       hard: {
         targetHits: 400,
@@ -818,10 +859,10 @@
         s5ThrowSpeed: 540,
         s5ThrowIntervalMs: 1020,
         s5DodgeLifeMs: 1800,
-        s5TapGoal: 100,
+        s5TapGoal: 200,
         s5TimeSec: 30,
-        s5KeyGoal: 7,
-        s5KeyLifeMs: 2000
+        s5KeyGoal: 20,
+        s5KeyLifeMs: 1850
       }
     };
 
@@ -830,6 +871,11 @@
     const S5_DODGE_GOAL = 20;
 
     const startScreen = document.getElementById("startScreen");
+    const saveStatusText = document.getElementById("saveStatusText");
+    const infiniteHeartsBtn = document.getElementById("infiniteHeartsBtn");
+    const infiniteHeartsState = document.getElementById("infiniteHeartsState");
+    const endAbilityBtn = document.getElementById("endAbilityBtn");
+    const endAbilityState = document.getElementById("endAbilityState");
     const damageOverlay = document.getElementById("damageOverlay");
 
     const stage1El = document.getElementById("stage1");
@@ -904,6 +950,11 @@
     houseBgImg.src = "house.jpg";
 
     let currentMode = "easy";
+    let unlockedStage = 1;
+    let infiniteHearts = false;
+    let mapCompleted = false;
+    let endAbilityActive = false;
+
     let tempRedTimeout = null;
     let blackFadeTimeout = null;
 
@@ -981,7 +1032,7 @@
 
     let s5Taps = 0;
     let s5DoorKeys = 0;
-    let s5TimeLeft = 50;
+    let s5TimeLeft = 40;
     let s5CountdownTimer = null;
     let s5DoorKeyTimers = [];
     let s5ActiveDoorKeyEls = [];
@@ -992,7 +1043,13 @@
 
     function saveProgress() {
       try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify({ mode: currentMode }));
+        localStorage.setItem(SAVE_KEY, JSON.stringify({
+          mode: currentMode,
+          unlockedStage,
+          infiniteHearts,
+          mapCompleted,
+          endAbilityActive
+        }));
       } catch {}
     }
 
@@ -1002,7 +1059,79 @@
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.mode && MODE_CONFIG[data.mode]) currentMode = data.mode;
+        if (typeof data.unlockedStage === "number") unlockedStage = Math.max(1, Math.min(5, data.unlockedStage));
+        infiniteHearts = Boolean(data.infiniteHearts);
+        mapCompleted = Boolean(data.mapCompleted);
+        endAbilityActive = mapCompleted ? Boolean(data.endAbilityActive) : false;
       } catch {}
+    }
+
+    function recordStageProgress(stageNum) {
+      if (stageNum > unlockedStage) {
+        unlockedStage = Math.min(5, stageNum);
+      }
+      saveProgress();
+      refreshStartUI();
+    }
+
+    function grantEndAbilityOnFinish() {
+      mapCompleted = true;
+      endAbilityActive = true;
+      saveProgress();
+      refreshStartUI();
+    }
+
+    function refreshStartUI() {
+      const stageNames = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة"];
+      const completionText = mapCompleted ? " • ختمت الماب 🏆" : "";
+      saveStatusText.textContent = `أعلى مرحلة محفوظة: المرحلة ${stageNames[unlockedStage - 1]}${completionText}`;
+
+      infiniteHeartsBtn.classList.toggle("on", infiniteHearts);
+      infiniteHeartsState.textContent = infiniteHearts ? "شغالة ✅" : "مطفأة";
+
+      endAbilityBtn.classList.toggle("locked", !mapCompleted);
+      endAbilityBtn.classList.toggle("on", mapCompleted && endAbilityActive);
+      if (!mapCompleted) {
+        endAbilityState.textContent = "مقفلة (اختم الماب)";
+      } else {
+        endAbilityState.textContent = endAbilityActive ? "مفعّلة ⚡" : "مطفأة";
+      }
+    }
+
+    function toggleInfiniteHearts() {
+      playClickSound();
+      infiniteHearts = !infiniteHearts;
+      saveProgress();
+      refreshStartUI();
+      updateAllHuds();
+    }
+
+    function toggleEndAbility() {
+      playClickSound();
+      if (!mapCompleted) {
+        setModal(
+          "القدرة مقفلة",
+          "اختم المرحلة الخامسة وشاهد الخاتمة حتى تحصل على قدرة بطل الماب وتقدر تشغلها أو تطفيها بأي وقت.",
+          [{ text: "حسناً", className: "btn-unlock", onClick: () => loseModal.classList.remove("show") }]
+        );
+        return;
+      }
+      endAbilityActive = !endAbilityActive;
+      saveProgress();
+      refreshStartUI();
+    }
+
+    function formatHeartsText(heartsCount) {
+      if (infiniteHearts) return "∞ ❤️";
+      return "❤️".repeat(Math.max(0, heartsCount));
+    }
+
+    function updateAllHuds() {
+      updateS1Hud();
+      updateS2Hud();
+      updateS3Hud();
+      updateS4Hud();
+      updateS5Hud();
     }
 
     function playClickSound() {
@@ -1051,6 +1180,7 @@
     }
 
     function applyHeartLossVisual(remainingHearts, onZeroComplete) {
+      if (infiniteHearts) return;
       clearTimeout(tempRedTimeout);
       clearTimeout(blackFadeTimeout);
 
@@ -1093,11 +1223,7 @@
       ["easy", "medium", "hard"].forEach(m => {
         document.getElementById("modeBtn-" + m).classList.toggle("selected", m === mode);
       });
-      updateS1Hud();
-      updateS2Hud();
-      updateS3Hud();
-      updateS4Hud();
-      updateS5Hud();
+      updateAllHuds();
     }
 
     function setModal(title, desc, buttons) {
@@ -1138,6 +1264,7 @@
       playClickSound();
       hideAllStages();
       startScreen.classList.add("hidden");
+      recordStageProgress(stageNum);
 
       if (stageNum === 1) {
         stage1El.classList.add("active");
@@ -1164,7 +1291,7 @@
 
     function updateS1Hud() {
       const cfg = MODE_CONFIG[currentMode];
-      s1HeartsEl.textContent = "❤️".repeat(Math.max(0, s1Hearts));
+      s1HeartsEl.textContent = formatHeartsText(s1Hearts);
       s1HitsEl.textContent = s1Hits;
       s1TargetEl.textContent = cfg.targetHits;
     }
@@ -1189,7 +1316,8 @@
 
     function getCycleDurationMs() {
       const cfg = MODE_CONFIG[currentMode];
-      return Math.round(cfg.startCycleMs - getS1Progress() * (cfg.startCycleMs - cfg.endCycleMs));
+      const base = Math.round(cfg.startCycleMs - getS1Progress() * (cfg.startCycleMs - cfg.endCycleMs));
+      return endAbilityActive ? Math.round(base * 1.15) : base;
     }
 
     function getButtonsForCycle(cycleMs) {
@@ -1200,12 +1328,14 @@
 
     function getButtonLifeMs() {
       const cfg = MODE_CONFIG[currentMode];
-      if (currentMode === "easy") return cfg.buttonLifeMs;
-      return Math.round(cfg.buttonLifeMs - getS1Progress() * 450);
+      const life = currentMode === "easy"
+        ? cfg.buttonLifeMs
+        : Math.round(cfg.buttonLifeMs - getS1Progress() * 450);
+      return endAbilityActive ? Math.round(life * 1.25) : life;
     }
 
     function loseS1Heart() {
-      if (!s1Playing) return;
+      if (!s1Playing || infiniteHearts) return;
       s1Hearts = Math.max(0, s1Hearts - 1);
       updateS1Hud();
 
@@ -1269,6 +1399,7 @@
         if (s1Hits >= cfg.targetHits) {
           clearS1TimersAndCircles();
           clearDamageOverlay();
+          recordStageProgress(2);
           startRunSound();
           chaseTitle.textContent = "انتهت المرحلة الأولى!";
           chaseActions.innerHTML = "";
@@ -1401,17 +1532,25 @@
     }
 
     function drawRunnerPlayer(ctx, px, roadTopY, yOffset, jumping, invuln, scroll, ducking) {
-      if (invuln > 0 && Math.floor(invuln * 12) % 2 === 0) return;
+      if (!infiniteHearts && invuln > 0 && Math.floor(invuln * 12) % 2 === 0) return;
       const pw = 34;
       const ph = ducking ? 30 : 52;
       const py = roadTopY - ph - yOffset + 4;
+
+      if (endAbilityActive) {
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(px + pw * 0.5, py + ph * 0.5, Math.max(pw, ph) * 0.65, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       ctx.fillStyle = "#fde68a";
       ctx.beginPath();
       ctx.arc(px + pw * 0.5, py + (ducking ? 8 : 11), ducking ? 8 : 10, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#38bdf8";
+      ctx.fillStyle = endAbilityActive ? "#facc15" : "#38bdf8";
       ctx.fillRect(px + 8, py + (ducking ? 15 : 21), pw - 16, ducking ? 10 : 18);
 
       const legSwing = jumping ? 7 : Math.sin(scroll * 0.14) * 8;
@@ -1432,7 +1571,7 @@
     }
 
     function updateS2Hud() {
-      s2HeartsEl.textContent = "❤️".repeat(Math.max(0, s2Hearts));
+      s2HeartsEl.textContent = formatHeartsText(s2Hearts);
       s2StepsEl.textContent = Math.min(S2_GOAL_STEPS, Math.floor(s2Steps));
     }
 
@@ -1441,7 +1580,7 @@
       playClickSound();
       if (!isJumping) {
         isJumping = true;
-        playerVy = 640;
+        playerVy = endAbilityActive ? 710 : 640;
       }
     }
 
@@ -1465,7 +1604,8 @@
     function getCurrentStepsPerSec(progressRatio) {
       const cfg = MODE_CONFIG[currentMode];
       const p = Math.min(1, Math.max(0, progressRatio));
-      return cfg.s2StartSpeed + p * (cfg.s2EndSpeed - cfg.s2StartSpeed);
+      const base = cfg.s2StartSpeed + p * (cfg.s2EndSpeed - cfg.s2StartSpeed);
+      return endAbilityActive ? base * 1.18 : base;
     }
 
     function spawnS2Obstacle(stepNum) {
@@ -1489,9 +1629,9 @@
     }
 
     function hitStage2Obstacle() {
-      if (invulnTimer > 0 || playerEnteringCabin || playerHidden) return;
+      if (infiniteHearts || invulnTimer > 0 || playerEnteringCabin || playerHidden) return;
       s2Hearts = Math.max(0, s2Hearts - 1);
-      invulnTimer = 1.1;
+      invulnTimer = endAbilityActive ? 1.5 : 1.1;
       updateS2Hud();
 
       if (s2Hearts <= 0) {
@@ -1654,6 +1794,7 @@
         if (playerX >= doorX) {
           playerHidden = true;
           s2Active = false;
+          recordStageProgress(3);
           stopRunSound();
           startBgMusic();
           setModal(
@@ -1675,7 +1816,7 @@
 
     function updateS3Hud() {
       const cfg = MODE_CONFIG[currentMode];
-      s3HeartsEl.textContent = "❤️".repeat(Math.max(0, s3Hearts));
+      s3HeartsEl.textContent = formatHeartsText(s3Hearts);
       s3FoundEl.textContent = s3Found;
       s3GoalEl.textContent = cfg.s3Goal;
     }
@@ -1694,7 +1835,7 @@
     }
 
     function loseS3Heart(reasonText) {
-      if (!s3Active) return;
+      if (!s3Active || infiniteHearts) return;
       s3Hearts = Math.max(0, s3Hearts - 1);
       updateS3Hud();
 
@@ -1719,6 +1860,7 @@
     function spawnSingleCabinMark(isKey) {
       if (!s3Active) return;
       const cfg = MODE_CONFIG[currentMode];
+      const keyLife = endAbilityActive ? Math.round(cfg.s3KeyLifeMs * 1.25) : cfg.s3KeyLifeMs;
 
       const w = cabinRoom.clientWidth;
       const h = cabinRoom.clientHeight;
@@ -1754,6 +1896,7 @@
           if (s3Found >= cfg.s3Goal) {
             stopStage3();
             clearDamageOverlay();
+            recordStageProgress(4);
             startRunSound();
             chaseTitle.textContent = "خرجت من الكوخ! انتقل للمرحلة الرابعة";
             chaseActions.innerHTML = "";
@@ -1780,7 +1923,7 @@
         if (isKey && s3Active) {
           loseS3Heart("فوّت مفتاحاً داخل الكوخ وخسرت قلباً.");
         }
-      }, cfg.s3KeyLifeMs);
+      }, keyLife);
 
       cabinRoom.appendChild(btn);
       s3Items.push(entry);
@@ -1831,7 +1974,7 @@
 
     function updateS4Hud() {
       const cfg = MODE_CONFIG[currentMode];
-      s4HeartsEl.textContent = "❤️".repeat(Math.max(0, s4Hearts));
+      s4HeartsEl.textContent = formatHeartsText(s4Hearts);
       s4KeysEl.textContent = s4Keys;
       s4GoalEl.textContent = cfg.s4Goal;
     }
@@ -1841,7 +1984,7 @@
       playClickSound();
       if (!s4IsJumping) {
         s4IsJumping = true;
-        s4PlayerVy = 640;
+        s4PlayerVy = endAbilityActive ? 710 : 640;
       }
     }
 
@@ -1873,7 +2016,7 @@
     }
 
     function loseS4Heart(reasonText) {
-      if (!s4Active) return;
+      if (!s4Active || infiniteHearts) return;
       s4Hearts = Math.max(0, s4Hearts - 1);
       updateS4Hud();
 
@@ -1897,6 +2040,7 @@
     function spawnS4KeyCircle() {
       if (!s4Active || s4HouseSpawned || s4EnteringHouse || s4PlayerHidden) return;
       const cfg = MODE_CONFIG[currentMode];
+      const keyLife = endAbilityActive ? Math.round(cfg.s4KeyLifeMs * 1.25) : cfg.s4KeyLifeMs;
 
       const w = s4KeysLayer.clientWidth;
       const h = s4KeysLayer.clientHeight;
@@ -1937,7 +2081,7 @@
         if (s4Active && !s4HouseSpawned) {
           loseS4Heart("فوّت ضغطة مفتاح وخسرت قلباً.");
         }
-      }, cfg.s4KeyLifeMs);
+      }, keyLife);
 
       s4KeysLayer.appendChild(btn);
       s4ActiveKeyCircles.push(entry);
@@ -2079,8 +2223,8 @@
           const obBottom = roadTopY + 4;
 
           if (pRight > obLeft && pLeft < obRight && pBottom > obTop && pTop < obBottom) {
-            if (s4InvulnTimer <= 0) {
-              s4InvulnTimer = 1.1;
+            if (!infiniteHearts && s4InvulnTimer <= 0) {
+              s4InvulnTimer = endAbilityActive ? 1.5 : 1.1;
               loseS4Heart("صدمت بعقبة وخسرت قلباً في المرحلة الرابعة.");
             }
           }
@@ -2103,6 +2247,7 @@
           s4PlayerHidden = true;
           stopStage4();
           clearDamageOverlay();
+          recordStageProgress(5);
           startBgMusic();
           setModal(
             "دخلت البيت!",
@@ -2130,10 +2275,10 @@
 
     function updateS5Hud() {
       const cfg = MODE_CONFIG[currentMode];
-      s5HeartsEl.textContent = "❤️".repeat(Math.max(0, s5Hearts));
+      s5HeartsEl.textContent = formatHeartsText(s5Hearts);
       s5DodgesEl.textContent = s5Dodges;
 
-      s5DoorHeartsEl.textContent = "❤️".repeat(Math.max(0, s5Hearts));
+      s5DoorHeartsEl.textContent = formatHeartsText(s5Hearts);
       s5TapsEl.textContent = s5Taps;
       s5TapGoalEl.textContent = cfg.s5TapGoal;
       s5DoorKeysEl.textContent = s5DoorKeys;
@@ -2176,7 +2321,7 @@
     }
 
     function loseS5Heart(reasonText) {
-      if (s5Phase === "none" || s5Phase === "opening") return;
+      if (infiniteHearts || s5Phase === "none" || s5Phase === "opening") return;
       s5Hearts = Math.max(0, s5Hearts - 1);
       updateS5Hud();
 
@@ -2203,7 +2348,7 @@
       s5IsDucking = false;
       if (!s5IsJumping) {
         s5IsJumping = true;
-        s5PlayerVy = 650;
+        s5PlayerVy = endAbilityActive ? 720 : 650;
       }
     }
 
@@ -2212,7 +2357,7 @@
       playClickSound();
       if (!s5IsJumping) {
         s5IsDucking = true;
-        s5DuckTimer = 0.65;
+        s5DuckTimer = endAbilityActive ? 0.85 : 0.65;
       }
     }
 
@@ -2259,6 +2404,7 @@
     function spawnS5DodgeCircle() {
       if (s5Phase !== "house") return;
       const cfg = MODE_CONFIG[currentMode];
+      const dodgeLife = endAbilityActive ? Math.round(cfg.s5DodgeLifeMs * 1.25) : cfg.s5DodgeLifeMs;
 
       const w = s5DodgeLayer.clientWidth;
       const h = s5DodgeLayer.clientHeight;
@@ -2300,7 +2446,7 @@
         if (s5Phase === "house") {
           loseS5Heart("فوّت زر مراوغة داخل البيت وخسرت قلباً.");
         }
-      }, cfg.s5DodgeLifeMs);
+      }, dodgeLife);
 
       s5DodgeLayer.appendChild(btn);
       s5DodgeCircles.push(entry);
@@ -2363,7 +2509,7 @@
 
       const floorY = Math.max(210, s5HouseCanvas.height * 0.72);
       const cfg = MODE_CONFIG[currentMode];
-      s5Scroll += 240 * dt;
+      s5Scroll += (endAbilityActive ? 290 : 240) * dt;
 
       if (s5IsJumping) {
         s5PlayerYOffset += s5PlayerVy * dt;
@@ -2381,9 +2527,11 @@
       const pBottom = floorY - s5PlayerYOffset + 2;
       const pTop = floorY - pHeight - s5PlayerYOffset;
 
+      const throwSpeed = endAbilityActive ? cfg.s5ThrowSpeed * 0.85 : cfg.s5ThrowSpeed;
+
       for (let i = s5Items.length - 1; i >= 0; i--) {
         const item = s5Items[i];
-        item.x -= cfg.s5ThrowSpeed * dt;
+        item.x -= throwSpeed * dt;
 
         const itemCenterY = item.high ? (floorY - 46) : (floorY - 18);
         const iLeft = item.x - 16;
@@ -2393,8 +2541,8 @@
 
         if (pRight > iLeft && pLeft < iRight && pBottom > iTop && pTop < iBottom) {
           s5Items.splice(i, 1);
-          if (s5InvulnTimer <= 0) {
-            s5InvulnTimer = 1.0;
+          if (!infiniteHearts && s5InvulnTimer <= 0) {
+            s5InvulnTimer = endAbilityActive ? 1.4 : 1.0;
             loseS5Heart("صدمتك أداة منزلية وخسرت قلباً.");
           }
           continue;
@@ -2434,6 +2582,7 @@
     function spawnS5DoorKeyCircle() {
       if (s5Phase !== "door") return;
       const cfg = MODE_CONFIG[currentMode];
+      const keyLife = endAbilityActive ? Math.round(cfg.s5KeyLifeMs * 1.25) : cfg.s5KeyLifeMs;
 
       const w = s5DoorKeysLayer.clientWidth;
       const h = s5DoorKeysLayer.clientHeight;
@@ -2468,7 +2617,7 @@
         if (s5Phase === "door") {
           loseS5Heart("ضاع منك مفتاح في غرفة الباب وخسرت قلباً.");
         }
-      }, cfg.s5KeyLifeMs);
+      }, keyLife);
 
       s5DoorKeysLayer.appendChild(btn);
       s5ActiveDoorKeyEls.push(entry);
@@ -2490,7 +2639,8 @@
       const cfg = MODE_CONFIG[currentMode];
       playClickSound();
       if (s5Taps < cfg.s5TapGoal) {
-        s5Taps += 1;
+        const gain = endAbilityActive ? 2 : 1;
+        s5Taps = Math.min(cfg.s5TapGoal, s5Taps + gain);
         updateS5Hud();
         checkS5DoorComplete();
       }
@@ -2560,6 +2710,7 @@
         const doorCenter = s5DoorCanvas.width - 95;
         if (s5DoorPlayerX >= doorCenter) {
           stopStage5();
+          grantEndAbilityOnFinish();
           bgMusic.pause();
           endingVideoScreen.classList.add("active");
           endingVideo.currentTime = 0;
@@ -2580,7 +2731,7 @@
       s5Phase = "door";
       s5Taps = 0;
       s5DoorKeys = 0;
-      s5TimeLeft = cfg.s5TimeSec;
+      s5TimeLeft = endAbilityActive ? cfg.s5TimeSec + 8 : cfg.s5TimeSec;
       s5DoorOpenProgress = 0;
       s5DoorPlayerX = Math.max(70, s5DoorCanvas.width * 0.16);
       s5DoorTapBtn.style.display = "block";
@@ -2589,10 +2740,11 @@
       stage5DoorScreen.classList.add("active");
 
       const totalKeys = cfg.s5KeyGoal;
-      const spanMs = Math.max(4000, (cfg.s5TimeSec - cfg.s5KeyLifeMs / 1000 - 1) * 1000);
+      const usableSec = Math.max(4, s5TimeLeft - cfg.s5KeyLifeMs / 1000 - 1);
+      const spanMs = usableSec * 1000;
       for (let i = 0; i < totalKeys; i++) {
         const slot = (spanMs / totalKeys) * i;
-        const delay = Math.round(600 + slot + Math.random() * Math.min(700, spanMs / totalKeys * 0.4));
+        const delay = Math.max(250, Math.round(450 + slot + Math.random() * Math.min(450, spanMs / totalKeys * 0.35)));
         const tid = setTimeout(() => spawnS5DoorKeyCircle(), delay);
         s5DoorKeyTimers.push(tid);
       }
@@ -2650,6 +2802,7 @@
     function backToStart() {
       hideAllStages();
       stopRunSound();
+      refreshStartUI();
       startScreen.classList.remove("hidden");
     }
 
@@ -2663,11 +2816,8 @@
     ["easy", "medium", "hard"].forEach(m => {
       document.getElementById("modeBtn-" + m).classList.toggle("selected", m === currentMode);
     });
-    updateS1Hud();
-    updateS2Hud();
-    updateS3Hud();
-    updateS4Hud();
-    updateS5Hud();
+    refreshStartUI();
+    updateAllHuds();
   </script>
 </body>
 </html>
